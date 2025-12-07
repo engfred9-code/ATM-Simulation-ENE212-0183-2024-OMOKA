@@ -1,0 +1,89 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+    int login()
+    {
+        int correctPIN=2222;
+        int inputPIN;
+        int attempts=0;
+        int maxattempts=3;
+        do
+        {
+            printf("Enter inputPIN: ");
+            scanf("%d", &inputPIN);
+
+            if(inputPIN==correctPIN)
+            {
+                printf("Welcome!\nPlease proceed below!\n");
+
+                break;
+            }
+            else{printf("Invalid!Please try again!\n");}
+            attempts++;}
+            while (attempts<maxattempts);
+            return 0;
+
+            if (inputPIN!=correctPIN)
+            {
+               printf("Incorrect pin.Exiting....\n");
+                return 0;
+            }
+        }
+
+
+    int ShowMenu(){
+    double balance=0;
+    double amount;
+    int choice;
+    do
+    {
+        int choices;
+        printf("SERVICE OPTIONS:\n ");
+        printf("\n 1. BalanceInquiry\n 2. Deposit\n 3. Withdraw\n 4. Exit\n:  ");
+        printf("Enter choice!\n");
+        scanf("%d", &choices);
+
+        switch(choices)
+        {
+        case 1:
+            printf("Current balance: %.2f\n",balance);
+            break;
+        case 2:
+            printf("Enter amount to deposit:\n");
+            scanf("%lf", &amount);
+            balance+=amount;
+            printf("Deposit successful!New balance: %.2f\n",balance);
+            break;
+        case 3:
+            printf("Enter amount to withdraw: \n");
+            scanf("%lf", &amount);
+
+            if(amount>balance)
+                {printf("Insufficient balance!\n");}
+                else
+                {
+                    balance-=amount;
+                    printf("Withdrawal successful!New balance: %.2f\n",balance);
+                }
+
+                break;
+        case 4:
+            printf("Exiting System...Goodbye!\n");
+            return 0;
+            break;
+        default:
+            printf("Invalid choice!Try again.\n");
+        }
+
+    }while(choice!=4);}
+
+
+
+int main()
+
+{
+    login();
+    ShowMenu();
+
+    return 0;
+}
